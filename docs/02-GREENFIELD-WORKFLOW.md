@@ -26,7 +26,7 @@ flowchart TD
    ```
 2. Stamp the Starter Kit into the folder:
    ```powershell
-   C:\Users\Bandar_Abdulrab\.gemini\antigravity\scratch\ai-swe-playbook\init-project.ps1 -Target "C:\projects\my-app" -Mode greenfield
+   <path-to-ai-swe-playbook>\init-project.ps1 -Target "C:\projects\my-app" -Mode greenfield
    ```
 3. Open `C:\projects\my-app` as your active workspace in **Antigravity App** (and optionally in VS Code).
 4. Set your initial model to **`Gemini 4 Neon (High)`**.

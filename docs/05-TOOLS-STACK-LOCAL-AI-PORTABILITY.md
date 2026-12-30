@@ -68,13 +68,12 @@ Never prompt an LLM to enforce style, formatting, or known bug/security patterns
 
 ---
 
-## 5. Exact Local / Private AI Setup for Your Laptop
+## 5. Reference Local / Private AI Setup (16 GB RAM / 4 GB VRAM Laptop)
 
-**Your Hardware Profile:**
-- **Model:** ASUS Vivobook 14X OLED (`K3405VC`)
-- **CPU:** 13th Gen Intel Core `i9-13900H` (fast multi-core CPU!)
-- **System RAM:** `16 GB` (`15.7 GB` usable)
-- **GPU:** **NVIDIA GeForce RTX 3050 Laptop GPU — `4 GB VRAM`**
+**Reference Hardware Profile:**
+- **CPU:** Multi-core modern mobile CPU (e.g., 13th Gen Intel Core / Ryzen 7)
+- **System RAM:** `16 GB`
+- **GPU:** **Entry-level Laptop GPU — `4 GB VRAM`** (e.g., NVIDIA RTX 3050 Laptop 4 GB)
 
 ### Hardware-Accurate Sizing Rules
 - Your **`4 GB VRAM`** ceiling dictates two clean local tiers—**do NOT pull 14B–30B models** (they will spill into Windows disk swap and crawl):
@@ -95,9 +94,9 @@ winget install Ollama.Ollama
 [Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")
 [Environment]::SetEnvironmentVariable("OLLAMA_KV_CACHE_TYPE", "q8_0", "User")
 
-# 3. Pull your two tailored models (total ~7 GB disk)
-ollama pull qwen2.5-coder:3b    # 100% RTX 3050 VRAM (fast tab-autocomplete)
-ollama pull qwen2.5-coder:7b    # Hybrid GPU+i9 CPU (private/offline coding)
+# 3. Pull two tailored models (total ~7 GB disk)
+ollama pull qwen2.5-coder:3b    # Fits 100% in 4 GB VRAM (fast tab-autocomplete)
+ollama pull qwen2.5-coder:7b    # Hybrid GPU+CPU offload (private/offline coding)
 ```
 **Role Split:** Local Ollama handles **offline/NDA snippets and optional \$0 VS Code tab-autocomplete**; **Gemini 4 Neon (High)** handles all serious multi-file engineering.
 

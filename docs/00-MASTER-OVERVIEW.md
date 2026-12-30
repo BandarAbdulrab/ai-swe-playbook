@@ -65,7 +65,7 @@ You only need **Antigravity App** (which handles the entire workflow by default)
    - Optional: in VS Code Settings (`Ctrl+,`), search **Antigravity Style** and set to `agy` for matching shortcuts.
    - Use VS Code whenever *you* want to browse a large tree, set GUI breakpoints, or use Flutter/C++/Java/Python IDE debuggers—or just tell the AI *"open this project in VS Code"*.
 3. **Optional Local AI Add-On (Whenever You Want Offline/Private AI):**
-   - Tailored to your **ASUS Vivobook 14X OLED (i9-13900H, 16 GB RAM, RTX 3050 4 GB VRAM)** — see [05-TOOLS-STACK-LOCAL-AI-PORTABILITY.md](./05-TOOLS-STACK-LOCAL-AI-PORTABILITY.md).
+   - Includes a hardware-accurate reference sizing profile for **16 GB RAM / 4 GB VRAM laptops** — see [05-TOOLS-STACK-LOCAL-AI-PORTABILITY.md](./05-TOOLS-STACK-LOCAL-AI-PORTABILITY.md).
 
 ---
 
@@ -87,7 +87,7 @@ You only need **Antigravity App** (which handles the entire workflow by default)
 | **Hardest 5%:** Complex Tier-3 architecture, deep security audit, clean-slate adversarial review, or bug stuck after 2 tries | **Gemini 4 Neon (`Extra`)** or **Gemini 4 Carbon** | Maximum deliberative depth + fresh model perspective to catch blind spots. |
 | **Quota-saving multi-step slices:** Well-specified vertical slices when conserving Pro quota | **Orchestrator** | Automated Neon planner + fast executor inside one session. |
 | **Mechanical / high-volume tasks:** Browser UI clicking, doc formatting, log skimming, parallel `run_workflow` workers | **Gemini Helium** (`Medium` / `High`) | Faster and ~2× cheaper quota than Neon (and stronger than Hydrogen). |
-| **Offline / Private / NDA Snippets:** Tab autocomplete or sensitive local code | **Local Ollama** (`Qwen2.5-Coder 3B` / `7B`) | \$0 marginal cost, 100% on-device privacy on your RTX 3050 4 GB laptop. |
+| **Offline / Private / NDA Snippets:** Tab autocomplete or sensitive local code | **Local Ollama** (`Qwen2.5-Coder 3B` / `7B`) | \$0 marginal cost, 100% on-device privacy on a 4 GB VRAM laptop. |
 
 ### The 3 Hard Triggers to Start a New Conversation (Beating Context Rot)
 Empirical benchmarks (Chroma Research *Context Rot* + Coding Sloth's 1,000-hour study) show reasoning drops sharply in the **"Dumb Zone" (~40–60% context fill / ~100K–200K tokens)** even on 1M-token windows, and automatic compaction mid-task causes loss of subtle constraints. Always open a **New Conversation** on these 3 triggers:
