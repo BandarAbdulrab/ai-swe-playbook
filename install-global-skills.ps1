@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Installs the 6 universal AI Software Engineering skills globally into ~/.gemini/config/skills/.
+    Installs the 7 universal AI Software Engineering skills globally into ~/.gemini/config/skills/.
 .DESCRIPTION
     Run once so every project opened in Google Antigravity (App, CLI, or VS Code extension)
     automatically inherits your universal workflow skills without copying them manually.

@@ -38,7 +38,7 @@ flowchart TD
 **Your Kickoff Message:** `"Start Greenfield: <describe your idea>"` (triggers the `plan-and-grill` skill).
 
 ### What Happens Automatically
-1. **The AI refuses to write code first** and runs a structured **`/grill-me` + 6-Question PRD** interview (giving recommended defaults for each question) to defeat **LLM Framing Bias** (where vague prompts arbitrarily swing stack choices from Next.js to Go+Kafka):
+1. **The AI refuses to write code first** and runs **Explain-First Discovery Rounds** (`plan-and-grill`)—teaching you every concept, acronym, analogy, and side-by-side option trade-off *before* asking you to choose (defeating both blind interrogation and LLM Framing Bias):
    - Expected **scale / concurrent users** & **budget** (default: \$0 serverless free tier)
    - Target **users & 1 core pain**
    - **V1 NOW** (3–5 core actions max) vs. **V2 LATER** vs. **Explicit Non-Goals** (stops AI gold-plating!)
@@ -118,8 +118,8 @@ AI defaults to generic purple gradients, `Inter` everywhere, blank spinners, and
 5. **10 Normal-User Edge Cases (Test Every Screen):** Empty states, 3G slow internet, offline banner + retry queue, double-clicking Pay/Submit (disable + **idempotency key**), 200-char overflow names, wrong input types, expired sessions, browser Back button mid-form, custom 404, and `375px` mobile viewport + cranked-up OS font size.
 6. **Visual Proof:** Run Antigravity's **browser subagent** (or Playwright / Chrome DevTools MCP) against `localhost` to capture screenshots, inspect console/network errors, and verify real interactions—never trust an AI that hasn't seen the rendered UI.
 
-#### E. Automatic CS Walkthrough + Session Handoff
-Before committing the slice, the AI automatically gives your **60-Second CS Breakdown** (data flow, trade-offs, Big-O, invariants), updates `feature-tracking.json` + `docs/DECISION_LOG.md` + `docs/JOURNEY_LOG.md` + `.agents/handoff.md`, commits cleanly to Git, and prints your **Handoff Box** for the next fresh session.
+#### E. Deep Zoom-In Mentor Walkthrough (or Deferred Teaching) + Session Handoff
+Before committing the slice, the AI delivers a **Zero-Witchcraft Zoom-In Walkthrough** (Big Picture → Mermaid data flow → under-the-hood mechanics of every technical detail → trade-offs/`Big-O`)—or, if you're in **Deferred-Learning Mode**, records every clever trick in `docs/JOURNEY_LOG.md` (`Teaching Notes`) for the final all-in-one study book—then updates `feature-tracking.json`, `docs/DECISION_LOG.md`, and `.agents/handoff.md`, commits cleanly to Git, and prints your **Handoff Box**.
 
 ---
 
@@ -163,3 +163,10 @@ Invoke the **`pre-launch-audit`** skill. All detailed findings and test notes ar
    - Web launch checks: remove any staging `<meta name="robots" content="noindex">`, verify `robots.txt`, submit XML sitemap to Google Search Console & Bing Webmaster Tools, test PageSpeed Insights.
    - Mobile launch reminders: Google Play requires **14-day closed beta (12 testers) + ~7-day production form review** + `.aab` bundle; Apple App Store requires **Sign in with Apple** (if offering Google Sign-In), **in-app Delete Account**, and clear upfront subscription price/cancel.
 4. **Compound Your Harness (Hashimoto's Rule):** Every production bug or incident triggers a blameless postmortem whose output is a **new regression test, custom lint rule, or hook** so that failure class can never recur.
+
+---
+
+## Step 7 — All-in-One Project Mastery Study Book (`deep-mastery-guide` Skill)
+
+Before closing out the project (in a fresh conversation, especially if you shipped fast during Slices 1..N):
+- Invoke **`deep-mastery-guide`** to generate one complete, self-contained **All-in-One Master Study Guide** (`docs/PROJECT-MASTERY-GUIDE.md`, or gitignored `.local/PROJECT-MASTERY-GUIDE.md` on public repos) covering everything from the 30,000-ft big picture down to the smallest under-the-hood code/config/browser tricks, with Mermaid diagrams, complete file maps, analogies, an A–Z plain-English glossary, and interview Q&A.

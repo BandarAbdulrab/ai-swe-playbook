@@ -2,45 +2,51 @@
 name: plan-and-grill
 description: >-
   Use this skill when starting a new Greenfield project ("Start Greenfield:") or planning a major
-  feature. Refuses to write code until requirements, scale tier, data model, NFRs, architecture
-  diagrams, and atomic vertical-slice implementation plans are interviewed and approved.
+  feature. Enforces Explain-First decision briefs (never expecting the user to know trade-offs
+  upfront), zero-jargon teaching with analogies/examples, data-first design, NFRs, architecture
+  diagrams, and atomic vertical-slice implementation plans before any code is written.
 ---
 
-# Plan & Grill — Greenfield Discovery, Architecture & Spec Skill
+# Plan & Grill — Explain-First Discovery, Architecture & Spec Skill
 
-Never jump straight into writing code on a new project or major feature. Execute this structured planning pipeline first.
+Never jump straight into writing code—and **NEVER interrogate the user with raw technical questions assuming they already know every stack, pattern, or trade-off!**
+
+## Mandatory "Explain First, Then Ask" Rule (Zero Witchcraft!)
+
+Before asking the user to decide ANY technical, architectural, stack, scale, or security question:
+1. **Explain What the Decision Actually Is:** 1–2 plain-English sentences + an everyday analogy. Zero unexplained jargon!
+2. **Demystify Every Term Immediately:** If you mention *SSG, SSR, CSP, RLS, Hexagonal, WAL, BFF, Edge CDN, hydration, idempotency*, define it on the spot in plain English with a concrete example.
+3. **Present 2–3 Concrete Options Side-by-Side:** For each option, give *How it works simply*, *Concrete example*, *Pros*, *Cons*, and *When it hurts / costs you*.
+4. **Give Your Clear Recommendation + WHY** tailored specifically to *this* project.
+5. **ONLY THEN Ask the User to Choose** (so they can make a genuinely informed decision without doing outside research first).
+- Group questions into clean, digestible rounds (2–3 decisions per round, never a wall of 15 cryptic questions).
 
 ## Steps
 
-1. **Refuse Premature Code & Run the 6-Question Interview (`/grill-me` Style):**
-   Ask concise, pointed questions (always providing a **recommended default** for each) to pin down:
-   - **Scale Tier:** Tier 1 Micro (`<200` LOC) / Tier 2 Indie MVP (`200–5k` LOC) / Tier 3 Production (`5k+` LOC or real money/PII).
-   - **Core Pain & V1 Scope:** 1 primary pain + max 3–5 core V1 actions + **Explicit Non-Goals** (what NOT to build).
-   - **Expected Scale & Budget:** Concurrent user target + hosting lean (default: **\$0 Cloud Serverless** — Cloudflare Workers/Pages/R2 + Neon Postgres + Better Auth, or adaptable per stack).
-   - **Data & Integrations:** Key entities, auth needs, payments (offload to hosted Stripe/Paddle Checkout `SAQ A`), emails (Resend), analytics (cookie-free Umami).
-   - **V2 Future Extensions:** What might come later (so V1 doesn't paint us into a corner without over-engineering).
+1. **Refuse Premature Code & Run Explain-First Discovery Rounds:**
+   Guide the user cleanly through these decisions—teaching context & trade-offs *before* every question:
+   - **Scale Tier:** Explain Tier 1 Micro (`<200` LOC) vs. Tier 2 Indie MVP (`200–5k` LOC) vs. Tier 3 Production (`5k+` LOC / real money/PII) with concrete examples of what changes in each.
+   - **Core Pain & V1 Scope:** Lock 1 primary pain, max 3–5 core V1 actions, V2 future extensions, and **Explicit Non-Goals** (explain how Non-Goals stop AI gold-plating).
+   - **Tech Stack & Hosting:** Do the research/comparison FOR the user—present the top 2–3 realistic stacks with honest pros/cons/costs (leaning toward **\$0 Cloud Serverless** unless the use case fits a VPS/native app better) and recommend the best fit.
+   - **Integrations & Compliance-by-Offloading:** Explain simply why offloading payments (hosted Stripe/Paddle Checkout), auth (Better Auth/managed), and cookie-free analytics (Umami) shrinks legal/security risk.
 
 2. **Design Data-First (`Entities → Relationships → Permissions/RLS`):**
-   Before proposing any UI screens, define every core entity, its primary key (`UUIDv7`/ULID), relationships (Mermaid `erDiagram`), hot query indexes, and exact RBAC / PostgreSQL RLS ownership rules.
+   Before designing UI screens, map every entity, primary key, Mermaid `erDiagram`, hot query indexes, and RBAC/RLS ownership rules—and explain *why* data-first prevents broken backends later.
 
-3. **Right-Size the Architecture & Quantify NFRs:**
-   - Default to a **Modular Monolith** (using **Hexagonal Ports & Adapters** inside rich business-logic modules for fast TDD) unless an empirical trigger demands splitting.
-   - Quantify relevant NFRs (Availability, Latency `p95`/`p99`, Throughput, Security/RLS, Maintainability, Portability, Observability, Cost/FinOps).
-   - Apply **Compliance-by-Offloading** (never hand-roll card handling, custom password crypto, or unconsented trackers).
+3. **Right-Size Architecture & Quantify NFRs:**
+   - Default to a **Modular Monolith** (with **Hexagonal Ports & Adapters** for rich logic) unless an empirical trigger justifies splitting—explain *what* that means visually with an analogy.
+   - Translate each relevant NFR (Performance, Security, Accessibility, Privacy, Observability, Cost) into concrete, plain-English targets.
 
-4. **Generate Core Planning Artifacts (Matched to Scale Tier):**
-   - `docs/SPEC.md` (from `docs/templates/SPEC.md`): Goals, Non-Goals, Data Model, Permissions, NFRs, Acceptance Criteria.
-   - `docs/ARCHITECTURE.md`: Mermaid **C4 Context**, **C4 Container**, and **ERD** diagrams + rejected alternatives.
-   - `docs/adr/0001-<decision>.md` (Tier 2–3, MADR 4.0): Lock major stack/DB/auth choices.
-   - `docs/PLAN.md` + `feature-tracking.json`: **Iteration 0 (Walking Skeleton + Harness)** followed by thin, ordered **Vertical Slices** (highest risk first), each with an explicit verification command.
-   - `docs/design.md` (if the app has a UI): Copy from `docs/templates/design.md` and customize tokens/bans.
+4. **Generate Planning Artifacts (Matched to Scale Tier):**
+   - `docs/SPEC.md`, `docs/ARCHITECTURE.md` (Mermaid **C4 Context**, **C4 Container**, **ERD**, and **Rejected Alternatives**), `docs/adr/0001-*.md` (MADR 4.0), `docs/PLAN.md` + `feature-tracking.json`, and `docs/design.md` (if UI).
 
-5. **Automatic Big-Picture CS Architecture Walkthrough:**
-   Automatically explain to the user:
-   - How all containers and modules connect (walk through the Mermaid diagrams).
-   - Why this architecture fits the project's scale—and 2 rejected alternatives (e.g., why not microservices/sharding yet).
-   - Key scaling, security, and failure invariants to watch.
+5. **Deep Big-Picture-to-Detail Architecture Walkthrough (Zero Jargon!):**
+   Before asking for final plan sign-off, walk the user cleanly through:
+   - **Big Picture:** Real-world analogy + how every box in the Mermaid C4 diagram talks to the others.
+   - **Data & User Flow:** Step-by-step trace of 1 core user journey through the planned system.
+   - **Trade-Offs & Rejected Paths:** Plain-English explanation of what we chose, what we rejected, and why.
+   - **Learning Preference Check:** Ask whether they want **full detailed Zoom-In explanations after every slice** OR **fast shipping during build + the full All-in-One `deep-mastery-guide` at the end** (or both!).
 
-6. **Prepare Handoff (Stop for Approval):**
-   - For Tier 2–3, recommend running a quick **Fresh-Chat "Goldfish" Spec Stress Test** before coding, or proceed straight to **Iteration 0 (Walking Skeleton)**.
-   - Run `session-handoff` once approved so implementation starts in a **brand-new clean conversation**.
+6. **Prepare Handoff:**
+   - For Tier 2–3, recommend a quick fresh-chat **Goldfish Spec Stress Test** (translating any technical findings back to the user in plain English!) before coding.
+   - Run `session-handoff` once approved so coding begins in a clean conversation.

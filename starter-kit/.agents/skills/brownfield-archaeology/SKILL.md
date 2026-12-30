@@ -3,12 +3,13 @@ name: brownfield-archaeology
 description: >-
   Use this skill when onboarding onto an existing codebase ("Start Brownfield:") to understand,
   fix, refactor, extend, or continue it safely. Enforces read-only archaeology, Git hotspot/history
-  analysis, AST blast-radius mapping, and characterization tests BEFORE modifying production code.
+  analysis, AST blast-radius mapping, Explain-First strategy choices, Zero-Witchcraft visual
+  walkthroughs, and characterization tests BEFORE modifying production code.
 ---
 
 # Brownfield Archaeology — Existing Codebase Mastery Skill
 
-Never edit an unfamiliar or legacy codebase blindly. Defeat Intent Blindness, the Aesthetic Trap, and Poisoned Context by executing these stages strictly in order.
+Never edit an unfamiliar or legacy codebase blindly—and never dump raw senior jargon on the user without teaching what the existing codebase is actually doing from top to bottom.
 
 ## Steps
 
@@ -27,18 +28,19 @@ Never edit an unfamiliar or legacy codebase blindly. Defeat Intent Blindness, th
      - **Explicit "Do Not Touch" List** (no drive-by reformatting or unrelated refactors!)
      - **Reference Pattern to Imitate** vs. **Deprecated Legacy Patterns to Avoid**
 
-4. **Stage 4 — Living Docs, Hidden Invariants & Automatic CS Walkthrough:**
+4. **Stage 4 — Living Docs, Hidden Invariants & Zero-Witchcraft Walkthrough:**
    - Update `docs/JOURNEY_LOG.md` with a **Hidden Invariants Register** (tagged with current Git commit SHA).
-   - Automatically present a **Big-Picture CS Walkthrough** (Mermaid C4/sequence diagram of the target flow, coupling/debt hotspots, and blast radius) before proposing edits.
+   - Automatically present a **Top-to-Bottom Visual Walkthrough** (plain-English analogy of the existing system, Mermaid C4 + Sequence diagram of the target flow, annotated file map, coupling/debt hotspots, and every non-obvious legacy "magic" mechanism demystified with examples) before proposing edits.
 
 5. **Stage 5 — Safety Net First (Commit 1 Before Any Production Edit!):**
-   - Write **Characterization Tests** (or **Golden-Master / Approval Tests** for complex outputs) pinning *current production behavior* of the target module.
-   - Verify Commit 1 passes 100% on the **unmodified** codebase and commit it separately.
+   - Explain **Characterization Tests** / **Golden-Master Tests** in plain English first if new to the user (*"like taking a photograph of every output the old machine produces right now so we instantly spot if our surgery accidentally changes anything"*).
+   - Write and run tests pinning *current production behavior* and verify Commit 1 passes 100% on the **unmodified** codebase.
 
-6. **Stage 6 — Select Safe Change Pattern & Hand Off:**
+6. **Stage 6 — Explain-First Change Pattern Selection & Hand Off:**
+   Before asking the user to approve the modernization strategy, **explain the relevant options in plain English with pros/cons and recommend the best fit**:
    - **Swap entire legacy stack/service:** Strangler Fig + Anti-Corruption Layer.
    - **Swap internal component/library:** Branch by Abstraction + Feature Flag.
-   - **Deep tangled refactor:** Mikado Method (naive attempt → list breakages → `git checkout -- .` → solve leaf nodes bottom-up).
+   - **Deep tangled refactor:** Mikado Method (naive try → map breakages → `git checkout -- .` → solve leaves bottom-up).
    - **Live DB schema change:** Expand-Contract (never `RENAME`/`DROP` in one deploy).
    - **Never mix structural refactors with behavioral changes** in the same commit.
    - Transition to `tdd-red-green` (or `session-handoff` for a clean implementation chat).

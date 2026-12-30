@@ -97,13 +97,15 @@ Empirical benchmarks (Chroma Research *Context Rot* + Coding Sloth's 1,000-hour 
 
 ---
 
-## 6. The Automatic CS Deep Understanding Gate (Built In by Default)
+## 6. The Zero-Witchcraft Mentor & Explain-First Teaching Standard (Built In by Default)
 
-Because you are using **spec-driven AI from line 1** and want deep Computer Science mastery of every system you build, your `AGENTS.md` enforces an **Automatic CS Walkthrough** (you never have to remember to ask):
+Because you are using **spec-driven AI from line 1** and want deep, all-around mastery without drowning in unexplained senior jargon ("witchcraft language"), your `AGENTS.md` and skills enforce **three non-negotiable teaching rules**:
 
-1. **Pre-Code Architecture Walkthrough:** Before writing code, the AI draws the C4 Context/Container diagram + ERD, explains *why* the chosen architecture fits the scale, and explicitly lists rejected alternatives.
-2. **Post-Slice 60-Second Engineering Breakdown (Before Every Commit):** Right after tests pass, the AI automatically explains:
-   - **Data Flow:** How the request/event moves end-to-end across modules.
-   - **Design Trade-Offs:** Why this approach beat alternatives.
-   - **Complexity & Invariants:** Time/space `Big-O`, potential bottlenecks, and security/failure guards.
-3. **Author Comprehension Rule:** Never merge or commit black-box code. Say *"explain X deeper"* whenever you want a full CS breakdown, or *"looks good, commit & next"* to keep shipping.
+1. **Explain First, Then Ask (No Blind Interrogation):** Whenever the AI asks you to make a technical decision (tech stack, scale tier, architecture, security/CSP mode, database, hosting), it MUST **first** teach you what the decision means in plain English + everyday analogy, define every technical term/acronym immediately, compare 2–3 concrete options side-by-side (how each works, real example, pros/cons/costs), and explain its recommendation + WHY—**only then** ask you to choose.
+2. **The Zoom-In Teaching Ladder (Highest Big Picture → Deepest Smallest Detail):** Never rush through a cryptic 60-second summary. Teach from top to bottom:
+   - **30,000-ft Big Picture & Analogy** + Mermaid C4/System diagram
+   - **Annotated File Map & End-to-End Sequence Flow** (tracing real inputs → outputs across files)
+   - **Under the Hood ("No Witchcraft"):** Every clever trick, compiler/browser quirk, header, regex, CSS rule, or library magic explained line-by-line with concrete examples
+   - **Trade-Offs, `Big-O`, Failure Modes & Scaling Limits**
+3. **All-in-One Capstone & Deferred-Learning Mode (`deep-mastery-guide`):**
+   - Prefer moving fast during coding and learning everything together at the end (or missed deep explanations on a finished project)? Say *"build fast now, teach me at the end."* The AI logs every technical mechanism into `docs/JOURNEY_LOG.md` (`Teaching Notes`), and at the end runs **`deep-mastery-guide`** to generate a single, complete, self-contained **All-in-One Master Study Guide** (`docs/PROJECT-MASTERY-GUIDE.md` or gitignored `.local/PROJECT-MASTERY-GUIDE.md` on public repos) covering everything from 30,000 ft down to the smallest line of code, complete with diagrams, plain-English glossary, and interview talking points.

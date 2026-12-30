@@ -25,7 +25,7 @@ From there, the AI enforces the full workflow automatically and prints a **Hando
 
 ## One-Time Global Setup (Optional, Recommended)
 
-Install your 6 universal skills once into `~/.gemini/config/skills/` so **every** project you open in Antigravity App or VS Code inherits them automatically:
+Install your 7 universal skills once into `~/.gemini/config/skills/` so **every** project you open in Antigravity App or VS Code inherits them automatically:
 
 ```powershell
 .\install-global-skills.ps1
@@ -62,13 +62,14 @@ starter-kit/
 ├── .github/workflows/ci.yml         # Free GitHub Actions CI (Gitleaks + auto-lint/test + Trivy)
 ├── .agents/
 │   ├── hooks.json                   # Antigravity PreToolUse safety/test-lock, PostToolUse fast-lint, Stop verify loop
-│   └── skills/                      # 6 portable agentskills.io runbooks
+│   └── skills/                      # 7 portable agentskills.io runbooks
 │       ├── plan-and-grill/SKILL.md
 │       ├── brownfield-archaeology/SKILL.md
 │       ├── tdd-red-green/SKILL.md
 │       ├── adversarial-review/SKILL.md
 │       ├── pre-launch-audit/SKILL.md
-│       └── session-handoff/SKILL.md
+│       ├── session-handoff/SKILL.md
+│       └── deep-mastery-guide/SKILL.md
 ├── scripts/agent/                   # 100% portable deterministic scripts (Windows/macOS/Linux)
 │   ├── guard-command.py             # Blocks destructive commands, secret leaks, and Green-phase test tampering
 │   ├── check-fast.py                # Sub-second auto-lint & format hook (Biome/Oxlint/Ruff/Go/Rust)

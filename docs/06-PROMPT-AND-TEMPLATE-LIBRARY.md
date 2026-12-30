@@ -132,11 +132,26 @@ Stop implementation and run the `session-handoff` skill.
 
 ---
 
-## 10. Deep CS Engineering Walkthrough Prompt (Automatic by Default, Manual Deep Dive)
+## 10. Deep CS Mentor Walkthrough & All-in-One Master Study Guide
+
+### Single-Module Zero-Witchcraft Deep Dive
 ```markdown
-Pause and give me a Computer Science deep dive on `<module / slice / file>`:
-1. End-to-end data flow (with a short Mermaid sequence diagram if helpful).
-2. Architectural pattern & design trade-offs (why this over 2 concrete alternatives).
-3. Time & space complexity (`Big-O`), concurrency/failure edge cases, and scaling bottleneck at 100× load.
-4. Security & data-integrity invariants this code relies on.
+Pause and teach me `<module / slice / file>` from highest altitude down to the smallest detail.
+Do NOT assume I am another AI or a senior engineer—no unexplained "witchcraft" jargon!
+1. 30,000-ft Big Picture & everyday analogy (what problem this solves in plain English).
+2. Complete Mermaid sequence/flow diagram + file map tracing a real input -> output step-by-step.
+3. Under-the-Hood "No Witchcraft" Breakdown: unpack every clever trick, framework/browser/compiler behavior, regex, header, or config option line-by-line with concrete examples.
+4. Design trade-offs (why this over 2 concrete alternatives), `Big-O` complexity with real numbers, security/edge-case invariants, and what breaks at 100× load.
+```
+
+### All-in-One Finished Project Master Study Book (Retroactive or End-of-Project)
+```markdown
+Run the `deep-mastery-guide` skill on this entire repository and generate a single, complete, self-contained All-in-One Master Study Guide at `.local/PROJECT-MASTERY-GUIDE.md` (use `docs/PROJECT-MASTERY-GUIDE.md` if this repo is private).
+
+Rules:
+- Read the actual codebase, configs, tests, `docs/ARCHITECTURE.md`, `docs/DECISION_LOG.md`, and `docs/JOURNEY_LOG.md` first—ground every explanation in real files and real code from this repo.
+- Go strictly from the highest 30,000-ft big picture down to the smallest under-the-hood details.
+- Include rich Mermaid diagrams (C4 Context, C4 Container, Dependency Graph, Route/Data Map, End-to-End Sequence Flows), an annotated file-by-file map, and visual comparison tables.
+- ZERO witchcraft language: never assume I am another AI or a senior engineer. Define every acronym, library, security header, compiler quirk, browser rule, and engineering trick in plain human English with everyday analogies and concrete input -> output examples.
+- Cover all 10 chapters: (1) Big Picture & Mental Model, (2) Why Every Tool/Dependency Exists + Rejected Alternatives, (3) Visual Architecture & System Maps, (4) Complete Folder & File-by-File Map, (5) Deep-Dive Demystifying EVERY Piece of "Technical Magic" & Hidden Invariant, (6) Traced End-to-End User Journeys, (7) Security/Performance/Accessibility/Privacy Explained Simply, (8) Testing & CI/CD Explained, (9) Big-O Complexity & 10x/100x Scaling Path, (10) Complete A–Z Plain-English Glossary + Interview Cheat Sheet (30s pitch, 3m walkthrough, Top 8 tough Q&As).
 ```

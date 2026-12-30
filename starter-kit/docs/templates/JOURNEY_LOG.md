@@ -13,6 +13,9 @@
 1. `<e.g., All currency values are stored as integer cents; never use floating point.>`
 2. `<e.g., Legacy endpoint /v1/export must preserve snake_case keys for external client.>`
 
+## Teaching Notes ("Technical Magic" to Demystify in `deep-mastery-guide`)
+- `<Log every non-obvious trick, browser/compiler quirk, security rule, or architectural craft built during fast slices so the final All-in-One Mastery Guide explains every single one clearly with analogies & examples.>`
+
 ## Active Blockers / Open Questions
 - None
 

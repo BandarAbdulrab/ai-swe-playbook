@@ -49,11 +49,11 @@ Mine Git history to understand *why* the code looks the way it does:
   - Every direct & transitive caller of the target symbol/table/API.
   - Explicit **Allowed Files to Modify** list AND explicit **"Do Not Touch" section** (prevents drive-by reformatting and collateral damage).
 
-### Stage 4 — Reverse Documentation & Hidden Invariants Register
+### Stage 4 — Reverse Documentation, Hidden Invariants & Zero-Witchcraft Walkthrough
 Have the AI synthesize verified archaeology (tagged with the exact Git commit SHA!) into:
 - Concise **C4 Container** + **Sequence Diagram** of the target area.
 - A **Hidden Invariants Register** in `docs/JOURNEY_LOG.md` (e.g., *"All money is integer cents; VAT rounds per line item; do NOT copy `legacy_v1/`, follow `services/v2/`"*).
-- **Automatic CS Walkthrough:** The AI walks you through the architecture, coupling pain points, and blast radius before any edits begin.
+- **Zero-Witchcraft Top-to-Bottom Walkthrough:** Before proposing edits or asking you to choose a refactoring strategy, the AI explains how the existing codebase actually works from 30,000 ft down to the smallest quirky detail (plain English, analogies, file map, and **Explain-First** pros/cons of Strangler Fig vs. Branch by Abstraction vs. Mikado). At the end of any major brownfield overhaul, run **`deep-mastery-guide`** for a complete All-in-One study book of the modernized codebase.
 
 ---
 
